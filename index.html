@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Villa Lia Koper — hiša ob morju (2 min do plaže)</title>
+  <meta name="description" content="Villa Lia v Kopru: prostorna 3‑spalnična hiša za do 6 oseb, 2 min hoje do mestne plaže. Klima, Wi‑Fi, terasa in vrt. Rezervirajte preko Airbnb ali Booking." />
+  <meta property="og:title" content="Villa Lia Koper — hiša ob morju" />
+  <meta property="og:description" content="Prostorna 3‑spalnična hiša za do 6 oseb, 2 min hoje do plaže Koper. Rezervirajte zdaj!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/facade.jpg" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/facade.jpg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/litepicker/dist/css/litepicker.css">
+  <style>
+    :root{
+      --bg:#f7fafc;--fg:#0f172a;--muted:#475569;--brand:#0ea5e9;--brand-2:#38bdf8;--pill:#e0f2fe;--card:#ffffff;--ok:#16a34a;--warn:#f59e0b;--danger:#ef4444;
+      --border:#e2e8f0;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:linear-gradient(135deg,#e0f2fe 0%,#f0f9ff 50%,#fff 100%)}
+    .hero-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:48px 24px}
+    .badge{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--pill);color:#0369a1;font-weight:600;letter-spacing:.2px}
+    h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:12px 0 8px}
+    .lead{font-size:clamp(16px,2.6vw,20px);color:var(--muted)}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;transition:transform .06s ease,box-shadow .2s}
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 20px rgba(14,165,233,.3)}
+    .btn-outline{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+    .hero-card{background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(2,6,23,.08);overflow:hidden}
+    .hero-card img{width:100%;height:100%;object-fit:cover;display:block}
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .section{padding:40px 24px}
+    .section h2{font-size:28px;margin:0 0 12px}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:#eef2ff;color:#3730a3;padding:8px 12px;border-radius:999px;font-weight:600}
+    .card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(2,6,23,.06)}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .feature{display:flex;gap:12px}
+    .feature .icon{font-size:22px}
+    .gallery{grid-template-columns:repeat(3,1fr)}
+    .gallery img{width:100%;height:220px;object-fit:cover;border-radius:14px}
+    .map iframe{width:100%;height:360px;border:0;border-radius:16px}
+    .note{color:var(--muted);font-size:14px}
+    .footer{padding:28px 24px;border-top:1px solid var(--border);color:#475569;font-size:14px}
+    .price-table{width:100%;border-collapse:collapse;border-radius:14px;overflow:hidden}
+    .price-table th,.price-table td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left}
+    .price-table thead th{background:#ecfeff;font-weight:800}
+    .price-badge{display:inline-block;background:#dcfce7;color:#166534;font-weight:700;border-radius:999px;padding:2px 10px;font-size:12px}
+    .warning{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:10px 12px;border-radius:10px}
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.5);z-index:50;padding:18px}
+    .modal.open{display:flex}
+    .modal-card{background:#fff;border-radius:16px;max-width:900px;width:100%;padding:20px;box-shadow:0 10px 30px rgba(2,6,23,.25)}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .modal-head h3{margin:0;font-size:22px}
+    .xbtn{background:transparent;border:none;font-size:22px;cursor:pointer}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    .form-row input,.form-row textarea, .form-row select{padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit}
+    .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+    .toast{position:fixed;bottom:18px;right:18px;background:#0f766e;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,.2);display:none}
+    @media (max-width:700px){.form-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-wrap">
+      <div>
+        <span class="badge">Koper • 2 min hoje do plaže</span>
+        <h1>Villa Lia — vaša obmorska hiša v srcu Kopra</h1>
+        <p class="lead">Prostorna 3‑spalnična hiša za do <b>6 gostov</b> z vrtom in teraso, v mirni ulici tik ob mestni plaži.<br/>Idealno za družine in prijatelje.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://www.airbnb.com/rooms/19300268" target="_blank" rel="noopener">Rezerviraj na Airbnb</a>
+          <a class="btn btn-outline" href="https://www.booking.com/hotel/si/villa-lia.html" target="_blank" rel="noopener">Rezerviraj na Booking</a>
+          <button class="btn btn-outline" id="openCalendarBtn">Rezerviraj Privat</button>
+          <a class="btn btn-outline" href="#cene">Cene & pogoji</a>
+        </div>
+        <p class="note" style="margin-top:8px">💡 Najbolje: preverite oba koledarja za vaše datume.</p>
+      </div>
+      <div class="hero-card">
+        <img src="images/facade.jpg" alt="Fasada hiše Villa Lia v starem delu Kopra z zelenimi polkni" loading="eager" />
+      </div>
+    </div>
+  </header>
+
+  <!-- PREDNOSTI -->
+  <section class="section container">
+    <div class="pill">Kaj gostje najbolj pohvalijo</div>
+    <div class="grid features" style="margin-top:16px">
+      <div class="feature card"><div class="icon">🏖️</div><div><b>Lokacija</b><br/>~200 m do Mestne plaže Koper; stari center, tržnica in restavracije le kratek sprehod.</div></div>
+      <div class="feature card"><div class="icon">🛏️</div><div><b>Prostor</b><br/>3 spalnice, 1 kopalnica, dnevni prostor in popolnoma opremljena kuhinja.</div></div>
+      <div class="feature card"><div class="icon">🌿</div><div><b>Terasa &amp; vrt</b><br/>Zeleni kotiček za jutranjo kavo ali večerni žar.</div></div>
+      <div class="feature card"><div class="icon">📶</div><div><b>Udobje</b><br/>Klima, hiter Wi‑Fi, TV, pralni stroj. Hišni ljubljenčki po dogovoru.</div></div>
+    </div>
+  </section>
+
+  <!-- GALERIJA -->
+  <section id="galerija" class="section" style="background:#f8fafc">
+    <div class="container">
+      <h2>Galerija</h2>
+      <p class="note">Zamenjajte spodnje slike s fotografijami vaše hiše (mapa <code>images/</code> — imena datotek enaka).</p>
+      <div class="grid gallery" style="margin-top:10px">
+        <img src="images/kitchen.jpg" alt="Svetla, moderna kuhinja v hiši Villa Lia s pomivalnim strojem in plinskim štedilnikom" loading="lazy" />
+        <img src="images/view.jpg" alt="Pogled na dvorišče in strehe starega Kopra z zvonikom v ozadju" loading="lazy" />
+        <img src="images/facade.jpg" alt="Fasada hiše Villa Lia v Kopru, rumena fasada z zelenimi polkni" loading="lazy" />
+        <img src="https://picsum.photos/id/1043/800/600" alt="Dnevna soba" loading="lazy" />
+        <img src="https://picsum.photos/id/1060/800/600" alt="Terasa" loading="lazy" />
+        <img src="https://picsum.photos/id/1041/800/600" alt="Vrt" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PODROBNOSTI -->
+  <section class="section container">
+    <h2>Podrobnosti nastanitve</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Kapaciteta</h3>
+        <ul>
+          <li>Do 6 gostov</li>
+          <li>3 spalnice • 4 postelje • 1 kopalnica</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Oprema</h3>
+        <ul>
+          <li>Klimatska naprava, ogrevanje</li>
+          <li>Hiter Wi‑Fi, TV</li>
+          <li>Pralni stroj</li>
+          <li>Popolnoma opremljena kuhinja</li>
+          <li>Terasa in vrt</li>
+          <li>Hišni ljubljenčki po dogovoru</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Lokacija</h3>
+        <ul>
+          <li>2 min hoje do Mestne plaže Koper</li>
+          <li>Blizu starega mestnega jedra, tržnice in marine</li>
+          <li>Odlično izhodišče za izlete po Slovenski Istri</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOBRODOŠLI -->
+  <section class="section" style="background:#f8fafc">
+    <div class="container">
+      <div class="card">
+        <h2>Dobrodošli v Villa Lia</h2>
+        <p>Dragi gostje,<br/>
+        prisrčno dobrodošli v Villa Lia!<br/>
+        Z velikim veseljem pričakujemo vaš prihod in si želimo, da bi bil vaš oddih pri nas prijeten, sproščen in poln lepih spominov.<br/>
+        Vljudno vas naprošamo za razumevanje, da je prihod v hišo mogoč po 14. uri, odhod pa naj bo do 10. ure dopoldan. Le tako lahko zagotovimo dovolj časa za temeljito čiščenje in pripravo hiše za naslednje goste.<br/>
+        Hvala za razumevanje in spoštovanje teh časov.<br/>
+        Veselimo se vašega obiska in vam želimo prijetno bivanje!<br/>
+        Lep pozdrav,<br/>
+        <b>Villa Lia</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENE & POGOJI -->
+  <section id="cene" class="section" style="background:#f8fafc">
+    <div class="container">
+      <h2>Cene &amp; pogoji</h2>
+      <div class="card" style="margin-bottom:16px">
+        <h3>Sezonski cenik</h3>
+        <p class="note">Končna cena je lahko drugačna glede na datum, dolžino bivanja in promocije na Airbnb/Booking. Turistična in promocijska taksa Mestne občine Koper se zaračuna posebej (glej spodaj).</p>
+        <table class="price-table">
+          <thead>
+            <tr><th>Sezona</th><th>Datumi</th><th>Cena / noč</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nizka</td><td>november – marec</td><td><span class="price-badge">€ 109</span></td></tr>
+            <tr><td>Srednja</td><td>april – junij &amp; september – oktober</td><td><span class="price-badge">€ 149</span></td></tr>
+            <tr><td>Visoka</td><td>julij – avgust</td><td><span class="price-badge">€ 189</span></td></tr>
+            <tr><td>Vrh sezone (Novo leto &amp; Prvomajski prazniki)</td><td>posebni termini</td><td><span class="price-badge">€ 219</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:8px">Cena velja za celotno hišo (do 6 oseb). Minimalno bivanje: 2 noči (v jul–avg 3 noči).</p>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.2fr .8fr; gap:18px">
+        <div class="card">
+          <h3>Doplačila</h3>
+          <ul>
+            <li><b>Čistilnina:</b> € 60 / bivanje</li>
+            <li><b>Hišni ljubljenčki:</b> <u>enkratno</u> doplačilo € 20 (po predhodnem dogovoru)</li>
+            <li><b>Pozni prihod po 22:00:</b> € 20</li>
+          </ul>
+          <p class="note">Če rezervirate preko Airbnb/Booking, se nekatera doplačila lahko obračunajo tam ali ob prihodu.</p>
+        </div>
+        <div class="card">
+          <h3>Turistična &amp; promocijska taksa</h3>
+          <ul>
+            <li><b>Koper:</b> € 2,50 na osebo / noč (odrasli)</li>
+            <li><b>Polovični znesek:</b> € 1,25 / noč za upravičene kategorije po ZSRT‑1</li>
+            <li><b>Otroci do 7 let:</b> oproščeni</li>
+          </ul>
+          <p class="note">Obračun se izvede skladno z lokalnim odlokom in državno promocijsko takso (25&nbsp;% od turistične takse).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZEMLJEVID -->
+  <section class="section">
+    <div class="container map">
+      <h2>Kje smo</h2>
+      <p class="note">Natančen naslov prejmete po potrjeni rezervaciji (približna lokacija: mestna plaža Koper).</p>
+      <iframe title="Zemljevid Koper" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Koper%20City%20Beach&output=embed"></iframe>
+    </div>
+  </section>
+
+  <!-- REZERVACIJE / KONTAKT -->
+  <section id="kontakt" class="section container">
+    <h2>Rezervacije &amp; kontakt</h2>
+    <p>Želite termin? Preverite razpoložljivost in pošljite <b>neobvezujoče povpraševanje</b>. Prejmete povzetek po e‑pošti, jaz pa SMS obvestilo — nato vas kontaktiram.</p>
+    <div class="cta">
+      <button class="btn btn-primary" id="openCalendarBtn2">Rezerviraj Privat</button>
+      <a class="btn btn-outline" href="https://www.airbnb.com/rooms/19300268" target="_blank" rel="noopener">Airbnb</a>
+      <a class="btn btn-outline" href="https://www.booking.com/hotel/si/villa-lia.html" target="_blank" rel="noopener">Booking</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">© <span id="y"></span> Villa Lia • Koper, Slovenija — izdelava: po meri</div>
+  </footer>
+
+  <div id="diag" style="position:fixed;bottom:8px;left:8px;background:#0f172a;color:#fff;padding:6px 10px;border-radius:10px;font-size:12px;opacity:.6">
+    <span id="diagText">Preverjam funkcije…</span>
+  </div>
+
+
+  <!-- Modal: Calendar & Request Form -->
+  <div class="modal" id="calModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Razpoložljivost & povpraševanje</h3>
+        <button class="xbtn" id="closeModal" aria-label="Zapri">×</button>
+      </div>
+      <div class="grid" style="grid-template-columns:1.1fr .9fr; gap:16px">
+        <div>
+          <label for="dateRange"><b>Izberite termin</b></label>
+          <input id="dateRange" placeholder="Kliknite za izbor..." style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font:inherit" />
+          <p class="note" id="priceNote">Cene se izračunajo okvirno glede na sezono. Končno ceno prejmete v ponudbi.</p>
+        </div>
+        <form id="reqForm">
+          <div class="form-row">
+            <input required name="name" placeholder="Ime in priimek" />
+            <input required type="email" name="email" placeholder="E‑pošta" />
+          </div>
+          <div class="form-row">
+            <input required name="phone" placeholder="Telefon" />
+            <select name="guests" required>
+              <option value="" disabled selected>Št. gostov</option>
+              <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            </select>
+          </div>
+          <textarea name="notes" rows="3" placeholder="Dodatno sporočilo…" style="width:100%"></textarea>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Pošlji povpraševanje</button>
+          </div>
+          <input type="hidden" name="startDate" />
+          <input type="hidden" name="endDate" />
+        </form>
+      </div>
+      <div class="note" style="margin-top:8px">Po oddaji prejmete potrdilni e‑pošto. Jaz prejmem SMS in vas kontaktiram.</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Hvala! Povpraševanje je poslano. Preverite potrditveni e‑mail.</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/litepicker/dist/litepicker.js"></script>
+  <script>
+    const modal = document.getElementById('calModal');
+    const openBtns = [document.getElementById('openCalendarBtn'), document.getElementById('openCalendarBtn2')].filter(Boolean);
+    const closeBtn = document.getElementById('closeModal');
+    const toast = document.getElementById('toast');
+    const dateInput = document.getElementById('dateRange');
+    const reqForm = document.getElementById('reqForm');
+
+    function openModal(){ modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); }
+    function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+
+    openBtns.forEach(b=> b&&b.addEventListener('click', openModal));
+    closeBtn.addEventListener('click', closeModal);
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+    async function fetchBlocked(){
+      try{
+        const r = await fetch('/.netlify/functions/availability');
+        if(!r.ok) throw new Error('No function');
+        const j = await r.json();
+        return j.blockedDates || [];
+      }catch(e){
+        try{
+          const r2 = await fetch('data/blocked.json');
+          const j2 = await r2.json();
+          return j2.blockedDates || [];
+        }catch(e2){
+          return [];
+        }
+      }
+    }
+
+    function nightlyRate(d){
+      const m = d.getMonth()+1;
+      const mmdd = String(m).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      const special = ['12-29','12-30','12-31','01-01','01-02','04-27','04-28','04-29','04-30','05-01','05-02'];
+      if(special.includes(mmdd)) return 219;
+      if(m>=7 && m<=8) return 189;
+      if((m>=4 && m<=6) || (m>=9 && m<=10)) return 149;
+      return 109;
+    }
+
+    function diffDays(a,b){ return Math.round((b - a)/(1000*60*60*24)); }
+
+    (async function initCalendar(){
+      const blocked = await fetchBlocked();
+      const picker = new Litepicker({
+        element: dateInput,
+        singleMode: false,
+        numberOfMonths: 2,
+        numberOfColumns: 2,
+        format: 'YYYY-MM-DD',
+        minDate: new Date(),
+        lockDays: blocked,
+        disallowLockDaysInRange: true,
+        tooltipText: { one: 'noč', other: 'noči' },
+        tooltipNumber: (totalDays) => totalDays
+      });
+      picker.on('selected', (d1, d2) => {
+        reqForm.startDate.value = d1 ? d1.format('YYYY-MM-DD') : '';
+        reqForm.endDate.value = d2 ? d2.format('YYYY-MM-DD') : '';
+      });
+    })();
+
+    reqForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(reqForm).entries());
+      if(!data.startDate || !data.endDate){ alert('Najprej izberite termin.'); return; }
+      // Estimate price (info only)
+      const start = new Date(data.startDate);
+      const end = new Date(data.endDate);
+      const nights = diffDays(start, end);
+      let total = 0;
+      for(let d=new Date(start); d<end; d.setDate(d.getDate()+1)){ total += nightlyRate(d); }
+      data.nights = nights;
+      data.estimateTotal = total;
+
+      try{
+        const r = await fetch('/.netlify/functions/request-booking', {
+          method:'POST',
+          headers:{ 'Content-Type':'application/json' },
+          body: JSON.stringify(data)
+        });
+        if(!r.ok) throw new Error('Napaka pri pošiljanju.');
+        toast.style.display='block'; setTimeout(()=>toast.style.display='none', 4000);
+        closeModal(); reqForm.reset(); document.getElementById('dateRange').value='';
+      }catch(err){
+        alert('Ne morem poslati povpraševanja (funkcije niso na voljo). To se zgodi, če stran ni objavljena z Netlify Functions ali manjkajo okoljske nastavitve.');
+      }
+    });
+
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Villa Lia Koper",
+    "description": "Prostorna 3‑spalnična hiša za do 6 gostov, 2 min hoje do plaže Koper. Klima, Wi‑Fi, terasa in vrt.",
+    "address": {"@type":"PostalAddress","addressLocality":"Koper","addressCountry":"SI"},
+    "amenityFeature": [
+      {"@type":"LocationFeatureSpecification","name":"Blizu plaže","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Klimatska naprava","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Wi‑Fi","value":true},
+      {"@type":"LocationFeatureSpecification","name":"Terasa in vrt","value":true}
+    ],
+    "sameAs": [
+      "https://www.airbnb.com/rooms/19300268",
+      "https://www.booking.com/hotel/si/villa-lia.html"
+    ],
+    "maximumAttendeeCapacity": 6
+  }
+  </script>
+
+<script>
+(async function diag(){
+  const el = document.getElementById('diagText');
+  try{
+    const r = await fetch('/.netlify/functions/availability', { cache:'no-store' });
+    if(r.ok){
+      el.textContent = 'Funkcije OK ✔︎';
+    }else{
+      el.textContent = 'Funkcije NISO aktivne (status ' + r.status + ')';
+    }
+  }catch(e){
+    el.textContent = 'Funkcije NISO dosegljive (mreža/404)';
+  }
+  setTimeout(()=>document.getElementById('diag').style.display='none', 6000);
+})();
+</script>
+
+</body>
+</html>
